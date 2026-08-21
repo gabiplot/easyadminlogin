@@ -8,6 +8,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\KeyValueStore;
 use EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
@@ -36,15 +37,13 @@ class UserCrudController extends AbstractCrudController
         
         yield TextField::new('email');
 
-        // Configuración para los Roles (permite seleccionar múltiples)
-        yield ChoiceField::new('roles')
+        yield ChoiceField::new('role')
             ->setChoices([
-                //'Usuario' => 'ROLE_USER',
-                'Administrador' => 'ROLE_ADMIN',
-                'Super Admin' => 'ROLE_SUPER_ADMIN',
+                'ROLE_ADMIN' => 'ROLE_ADMIN',
+                'ROLE_SUPER_ADMIN' => 'ROLE_SUPER_ADMIN',
             ])
-            ->allowMultipleChoices()
-            ->renderExpanded(); // Si prefieres checkboxes en lugar de un select múltiple
+            ->allowMultipleChoices(false)
+            ->renderExpanded();
 
         // Campo de Contraseña
         yield TextField::new('password')

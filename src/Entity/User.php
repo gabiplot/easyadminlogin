@@ -81,6 +81,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+   // Método auxiliar solo para el formulario de EasyAdmin
+   public function getRole(): ?string
+   {
+       return $this->roles[0] ?? null;
+   }
+
+   public function setRole(?string $role): static
+   {
+       $this->roles = $role ? [$role] : [];
+       return $this;
+   }
+    
+   public function getFullName(): ?string
+   {
+    return $this->email;
+   }
+
     /**
      * @see PasswordAuthenticatedUserInterface
      */
