@@ -3,6 +3,9 @@
 namespace App\Controller\Admin;
 
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
@@ -45,7 +48,7 @@ class DashboardController extends AbstractDashboardController
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         //yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
-        if ($this->isGranted('ROLE_SUPER_ADMIN')) {
+        if ($this->isGranted('ROLE_ADMIN')) {
             yield MenuItem::linkTo(UserCrudController::class, 'Usuarios', 'fas fa-users');
         }
         // yield MenuItem::linkTo(SomeCrudController::class, 'The Label', 'fas fa-list');
@@ -61,4 +64,10 @@ class DashboardController extends AbstractDashboardController
             ->setName(strtoupper($user->getFullName()) . " : " . substr($user->getRole(),5))
         ;
     }
+
+    public function configureActions(): Actions
+    {
+        return parent::configureActions()->add(Crud::PAGE_INDEX, Action::DETAIL);
+    }
+
 }

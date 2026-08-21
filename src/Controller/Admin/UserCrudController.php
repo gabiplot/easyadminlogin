@@ -3,6 +3,9 @@
 namespace App\Controller\Admin;
 
 use App\Entity\User;
+use App\Security\Roles;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\KeyValueStore;
 use EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext;
@@ -18,6 +21,8 @@ use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+
+
 
 #[IsGranted('ROLE_SUPER_ADMIN')]
 class UserCrudController extends AbstractCrudController
@@ -35,10 +40,11 @@ class UserCrudController extends AbstractCrudController
     {
         yield IdField::new('id')->hideOnForm();
         
-        yield TextField::new('email');
+        yield TextField::new('email',"Usuario");
 
         yield ChoiceField::new('role')
             ->setChoices([
+                'ROLE_USER' => 'ROLE_USER',
                 'ROLE_ADMIN' => 'ROLE_ADMIN',
                 'ROLE_SUPER_ADMIN' => 'ROLE_SUPER_ADMIN',
             ])
@@ -90,4 +96,15 @@ class UserCrudController extends AbstractCrudController
             $user->setPassword($hashedPassword);
         });
     }
+        
+   public function configureActions(Actions $actions): Actions
+    {
+        return parent::configureActions($actions)
+            ->setPermission(Action::NEW, Roles::USER_NEW)
+            ->setPermission(Action::EDIT, Roles::USER_EDIT)
+            ->setPermission(Action::DELETE, Roles::USER_DELETE)
+            ->setPermission(Action::DETAIL, Roles::USER_DETAIL)
+            ->setPermission(Action::INDEX, Roles::USER_INDEX);
+    }
+        
 }

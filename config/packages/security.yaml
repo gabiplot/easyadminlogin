@@ -1,14 +1,21 @@
 security:
     role_hierarchy:
         ROLE_USER: [
+            ROLE_ADMIN_USER_INDEX,
+            ROLE_ADMIN_USER_DETAIL,
             ]
 
         ROLE_ADMIN: [
-            ROLE_USER
+            ROLE_USER,
+            ROLE_ADMIN_USER_INDEX,
+            ROLE_ADMIN_USER_NEW,
+            ROLE_ADMIN_USER_EDIT,
+            ROLE_ADMIN_USER_DETAIL,
+            ROLE_ADMIN_USER_DELETE,
             ]
 
         ROLE_SUPER_ADMIN: [
-            ROLE_ADMIN
+            ROLE_ADMIN,
             ]
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
