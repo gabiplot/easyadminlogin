@@ -1,6 +1,19 @@
-{# templates/admin/my_dashboard.html.twig #}
+{# templates/admin/dashboard.html.twig #}
 {% extends '@EasyAdmin/layout.html.twig' %}
 
 {% block main %}
-    mi primer dashboard
+    <div class="content">
+        <h1>Mi primer dashboard</h1>
+        <p>Bienvenido al panel principal.</p>
+
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+            {# Enlace a Usuarios ('admin_user_index') #}
+            <li class="nav-item">
+                <a href="{{ path('admin_user_index') }}" class="nav-link {{ app.request.attributes.get('_route') == 'admin_user_index' ? 'active' : '' }}">
+                    <i class="nav-icon fa fa-users"></i>
+                    <span>Usuarios</span>
+                </a>
+            </li>
+        </ul>
+    </div>
 {% endblock main %}
