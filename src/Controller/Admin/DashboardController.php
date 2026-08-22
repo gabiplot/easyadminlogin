@@ -20,7 +20,7 @@ class DashboardController extends AbstractDashboardController
     {
         //return parent::index();
         
-        return $this->redirectToRoute('admin_user_index');
+        //return $this->redirectToRoute('admin_user_index');
 
         // Option 1. You can make your dashboard redirect to some common page of your backend
         //
@@ -35,7 +35,7 @@ class DashboardController extends AbstractDashboardController
         // Option 3. You can render some custom template to display a proper dashboard with widgets, etc.
         // (tip: it's easier if your template extends from @EasyAdmin/page/content.html.twig)
         //
-        // return $this->render('some/path/my-dashboard.html.twig');
+        return $this->render('admin/dashboard.html.twig');
     }
 
     public function configureDashboard(): Dashboard
@@ -60,7 +60,6 @@ class DashboardController extends AbstractDashboardController
         //dd($user);
         return 
             parent::configureUserMenu($user)
-            ->setName("NOMBRE MUY MUY LARGO PARA ESCRIBIR")
             ->setName(strtoupper($user->getFullName()) . " : " . substr($user->getRole(),5))
         ;
     }
