@@ -97,6 +97,7 @@ class UserCrudController extends AbstractCrudController
    public function configureActions(Actions $actions): Actions
     {
         return parent::configureActions($actions)
+            ->disable(Action::BATCH_DELETE)
             ->setPermission(Action::NEW, Roles::USER_NEW)
             ->setPermission(Action::EDIT, Roles::USER_EDIT)
             ->setPermission(Action::DELETE, Roles::USER_DELETE)
